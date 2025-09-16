@@ -1,0 +1,21 @@
+services:
+  postgres:
+    image: bitnami/postgresql:15
+    container_name: bank_postgres
+    environment:
+      - POSTGRESQL_USERNAME=bank_user
+      - POSTGRESQL_PASSWORD=qwerty123
+      - POSTGRESQL_DATABASE=bank_db
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres_data:/bitnami/postgresql
+    networks:
+      - bank-network
+
+volumes:
+  postgres_data:
+
+networks:
+  bank-network:
+    driver: bridge
